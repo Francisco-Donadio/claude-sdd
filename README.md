@@ -315,7 +315,7 @@ fewer files: `tiny` keeps no artifacts at all.
 | Default models, review, limits | `plugins/sdd/defaults.json` (keep `sdd.schema.json` and `lib/sdd-config.mjs` in step; the tests check) |
 | An agent's tools or turn cap | `tools:` / `maxTurns:` in `plugins/sdd/agents/<agent>.md` |
 | The pipeline, sizes, checkpoints or flags | `plugins/sdd/skills/run/SKILL.md`, and `skills/run/reference/*.md` for ticket intake, extend mode, review, stacking and closeout |
-| The config CLI | `plugins/sdd/lib/sdd-config.mjs`; test with `node --test plugins/sdd/lib/` |
+| The config CLI | `plugins/sdd/lib/sdd-config.mjs`; test with `node --test plugins/sdd/lib/sdd-config.test.mjs` |
 | The non-negotiable rules | `plugins/sdd/PRINCIPLES.md` (every agent reads it) |
 | The README images | The data in `scripts/readme-assets.py`, then run `python3 scripts/readme-assets.py` |
 
