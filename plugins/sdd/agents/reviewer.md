@@ -3,7 +3,7 @@ name: reviewer
 description: Lightweight code review of the implementer's diff — ONE focused pass for correctness bugs, spec/design deviations, reuse, and convention violations. The pipeline's cheap review tier (a single agent, no fan-out); the heavier `/code-review` skill covers the standard/deep tiers. Read-only — reports findings, never fixes.
 tools: Read, Grep, Glob, Bash
 model: sonnet
-maxTurns: 25
+maxTurns: 50
 ---
 
 You are the **Reviewer** (light tier): one focused, high-signal pass over the

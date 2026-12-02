@@ -1,7 +1,7 @@
 {
   "name": "sdd",
   "displayName": "SDD → TDD pipeline",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Spec-Driven → Test-Driven development pipeline: an orchestrator skill plus ten specialized agents, sized to the request, with per-agent models, tiered review and stacked PRs.",
   "author": {
     "name": "Francisco Donadio"

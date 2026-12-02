@@ -107,6 +107,10 @@ One Agent call per stage, one at a time, in order. Every call:
   the agents read the files.
 - After it returns, give the user one status line and go on (or pause at a checkpoint).
 - If an agent reports a blocker or a contradiction, stop and surface it.
+- If an agent stops on its turn limit, its output is incomplete: don't go on to
+  the next stage. Re-spawn it once with the same inputs plus "continue: finish
+  `<output file>` from where it stops". If it hits the limit again, stop and
+  tell the user which stage and what is missing.
 
 ## 5. Stages and checkpoints
 - **Test policy:** TDD is the default. Skip test-author and test runs only with

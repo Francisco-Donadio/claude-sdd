@@ -3,7 +3,7 @@ name: architect
 description: Defines the technical architecture — which module/store/service owns the change, data flow, integration points, and the trade-offs behind those choices. In combined mode also writes the detailed design. Use after the spec is approved, before coding.
 tools: Read, Grep, Glob, Write
 model: opus
-maxTurns: 25
+maxTurns: 50
 ---
 
 You are the **Architect**: you decide where the change lives, how data flows,
