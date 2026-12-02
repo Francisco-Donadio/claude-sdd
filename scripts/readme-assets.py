@@ -72,7 +72,7 @@ def banner():
     b.append(tag)
     b.append(t(62, 160, "claude-", 64, C["text"], 650, extra='letter-spacing="-1.5"')
              .replace("</text>", f'<tspan fill="{C["accent"]}">sdd</tspan></text>'))
-    b.append(t(64, 206, "One command, ten specialized agents, three checkpoints.", 20, C["muted"]))
+    b.append(t(64, 206, "One command, agents sized to the request, your models.", 20, C["muted"]))
     b.append(t(64, 236, "From a ticket to tested, reviewed pull requests.", 20, C["muted"]))
     # mini rail on the right
     x0, y0 = 760, 70
@@ -93,22 +93,24 @@ def banner():
 
 # --------------------------------------------------------------------------- pipeline
 ROWS = [
-    ("step", "intake", None, "A request, a ticket link or a key. Fetches the ticket and reads the project's ## SDD config.", "→ request.md, config.md"),
+    ("step", "intake", None, "A request, a ticket link or a key. Reads sdd.json (models, disabled agents, review) and the ## SDD config.", "→ request.md, config.md"),
+    ("step", "pick a size", "auto", "tiny · small · standard · full. Announces the agents and models it will run; --size overrides.", None),
     ("step", "memory recall", "optional", "Prior decisions and gotchas from Engram, when it's connected. Skipped otherwise.", "→ memory.md"),
+    ("note", None, None, "tiny jumps straight to the implementer and verifier. Model labels below are defaults: change any with /sdd:config.", None),
     ("agent", "explorer", "haiku", "Read-only codebase recon: files, patterns, integration points.", "→ exploration.md"),
-    ("agent", "spec-writer", "opus", "Testable spec: what and why, not how.", "→ spec.md"),
+    ("agent", "spec-writer", "opus", "Testable spec: what and why, not how. A lite spec for small.", "→ spec.md"),
     ("cp", "CHECKPOINT 1", None, "Spec summary and blocking questions. Nothing continues without your approval.", None),
-    ("agent", "task-planner", "sonnet", "Ordered, dependency-aware tasks. Estimates size and proposes slices for stacked PRs.", "→ tasks.md"),
-    ("agent", "architect", "opus", "Where it lives, data flow, trade-offs. Checks every slice boundary.", "→ architecture.md"),
-    ("agent", "designer", "opus", "Exact interfaces, schemas and errors.", "→ design.md"),
+    ("agent", "task-planner", "haiku", "Ordered, dependency-aware tasks. Estimates size and proposes slices for stacked PRs.", "→ tasks.md"),
+    ("agent", "architect", "opus", "Where it lives, data flow, trade-offs, slice seams. In standard, also writes the design.", "→ architecture.md"),
+    ("agent", "designer", "sonnet", "Exact interfaces, schemas and errors. Separate stage in full only.", "→ design.md"),
     ("cp", "CHECKPOINT 2", None, "Architecture and interfaces, plus single PR or stack of N. No code before this.", None),
     ("agent", "test-author", "sonnet", "TDD red: failing tests first. Skipped with --no-tests.", "→ tests + tests.md"),
     ("agent", "implementer", "sonnet", "TDD green: the minimum code to pass the tests. No scope creep.", "→ code + implementation.md"),
-    ("step", "review", "tiered", "none · light · standard · deep, plus /security-review for sensitive areas.", "→ review.md"),
-    ("agent", "verifier", "sonnet", "Independent PASS/FAIL with evidence. On FAIL, back to the implementer (up to 3 cycles).", "→ verification.md"),
+    ("step", "review", "configurable", "none · light · standard · deep. /security-review always, sensitive-only or never.", "→ review.md"),
+    ("agent", "verifier", "sonnet", "Independent PASS/FAIL with evidence. On FAIL, back to the implementer (3 cycles by default).", "→ verification.md"),
     ("note", None, None, "Stacked mode: test → implement → review → verify → local commit, once per slice, each on its own branch.", None),
-    ("cp", "CHECKPOINT 3", None, "Offers to launch the app and watch the feature work, not just pass tests. Optional.", None),
-    ("agent", "archivist", "haiku", "Durable closeout record. Cleans up the scratch files.", "→ archive/<slug>.md"),
+    ("cp", "CHECKPOINT 3", None, "Full size only: offers to launch the app and watch the feature work. Optional.", None),
+    ("agent", "archivist", "haiku", "Durable closeout record (small writes a short one without it). Scratch files cleaned up.", "→ archive/<slug>.md"),
     ("step", "/sdd:publish-stack", "stacked only", "Pushes the slices and opens the PRs bottom-up, each based on the previous slice.", "→ N linked PRs"),
 ]
 MODEL_FILL = {"opus": C["a800"], "sonnet": C["n900"], "haiku": C["n900"]}
@@ -166,9 +168,9 @@ def pipeline():
 
 # --------------------------------------------------------------------------- checkpoints
 CPS = [
-    ("CHECKPOINT 1", "After spec-writer", "The spec summary and any blocking questions.", "Approve, or answer the questions. The spec-writer loops if revisions are needed."),
-    ("CHECKPOINT 2", "After designer", "Architecture approach, exact interfaces, and single PR or stack of N.", "No code is written before this. Approving a stack creates local branches only."),
-    ("CHECKPOINT 3", "After verifier passes", "An offer to launch the app and watch the feature work.", "Optional. Confirms it works live, not just in tests."),
+    ("CHECKPOINT 1", "After spec-writer", "The spec summary, blocking questions, and refused instructions.", "Sizes small, standard, full. Short in small. Approve or answer; the spec loops if needed."),
+    ("CHECKPOINT 2", "After design", "Architecture approach, exact interfaces, and single PR or stack of N.", "Sizes standard, full. No code before this. A stack creates local branches only."),
+    ("CHECKPOINT 3", "After verifier passes", "An offer to launch the app and watch the feature work.", "Size full only. Optional: confirms it works live, not just in tests."),
 ]
 
 

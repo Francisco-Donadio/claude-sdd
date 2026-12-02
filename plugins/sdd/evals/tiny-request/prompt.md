@@ -1,9 +1,9 @@
 ---
-description: A typo fix. The orchestrator should say the full pipeline is overkill and offer a shortened path.
+description: A typo fix. The orchestrator should pick the tiny size (implementer → verifier), say so, and skip spec, planning and design.
 tags: [smoke]
 runs: 2
-max_turns: 20
-timeout_seconds: 300
+max_turns: 25
+timeout_seconds: 400
 allowed_tools: [Read, Glob, Grep, Skill, Agent]
 ---
 

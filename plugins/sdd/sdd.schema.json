@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Francisco-Donadio/claude-sdd/plugins/sdd/sdd.schema.json",
+  "title": "sdd pipeline config (~/.claude/sdd.json or <repo>/.claude/sdd.json)",
+  "type": "object",
+  "$defs": {
+    "agent": {
+      "enum": ["explorer", "spec-writer", "task-planner", "architect", "designer", "test-author", "implementer", "reviewer", "verifier", "archivist"]
+    },
+    "model": { "enum": ["haiku", "sonnet", "opus", "fable", "inherit"] },
+    "effort": { "enum": ["low", "medium", "high", "xhigh", "max"] }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "profile": {
+      "description": "Pipeline size. auto = the orchestrator picks and announces it.",
+      "enum": ["auto", "tiny", "small", "standard", "full"]
+    },
+    "models": {
+      "description": "Model per agent, passed on every spawn.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/agent" },
+      "additionalProperties": { "$ref": "#/$defs/model" }
+    },
+    "effort": {
+      "description": "Reasoning effort per agent. Unset = the session's effort.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/agent" },
+      "additionalProperties": { "$ref": "#/$defs/effort" }
+    },
+    "disabled": {
+      "description": "Agents that never run. implementer and verifier cannot be disabled.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/agent", "not": { "enum": ["implementer", "verifier"] } }
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "local": {
+          "description": "Local code review tier. auto = light, escalating to deep for sensitive or large diffs. none = rely on PR review.",
+          "enum": ["auto", "none", "light", "standard", "deep"]
+        },
+        "security": {
+          "description": "Local /security-review. sensitive-only = only when the change touches sensitive areas or Sensitive paths.",
+          "enum": ["always", "sensitive-only", "never"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "verifyCycles": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "reviewFixRounds": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "artifactMaxLines": { "type": "integer", "minimum": 30, "maximum": 1000 }
+      },
+      "additionalProperties": false
+    },
+    "teaching": {
+      "description": "Explain decisions and trade-offs at checkpoints (more output tokens).",
+      "type": "boolean"
+    }
+  }
+}

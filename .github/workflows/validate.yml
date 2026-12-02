@@ -25,6 +25,9 @@ jobs:
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code@2.1.286
 
+      - name: Test the sdd-config CLI
+        run: node --test plugins/sdd/lib/
+
       - name: Validate plugin and marketplace
         run: |
           claude plugin validate ./plugins/sdd --strict
