@@ -3,6 +3,37 @@
 All notable changes to the `sdd` plugin. Versions follow semver and are tagged
 `sdd--v<version>`.
 
+## 1.2.0 (2026-12-02)
+
+- **Pipeline sizes:** `tiny` (implementer → verifier), `small` (lite spec, one
+  short checkpoint), `standard` (architect writes architecture and design in one
+  pass) and `full`. `auto` picks one, announces it with the agents and models
+  it will run, and moves up a size if the work turns out bigger. `--size` forces one.
+- **`sdd.json` config** (`~/.claude/sdd.json`, `<repo>/.claude/sdd.json`): model
+  and reasoning effort per agent, disabled agents, `review.local` and
+  `review.security` (turn local review off when PRs are reviewed by Claude, and
+  back on per project), default size, loop and artifact limits, teaching on/off.
+  New flags: `--security`, `--no-security`, `--skip a,b`, `--only a,b`.
+- **`/sdd:config`** menus and the **`sdd-config`** CLI (interactive or
+  `set`/`get`/`show`/`disable`/`validate`) with schema validation and atomic
+  writes. Plugin defaults in `defaults.json`, schema in `sdd.schema.json`.
+- **Fewer tokens:** the orchestrator prompt is split into a core file and
+  references read on demand; `PRINCIPLES.md` is about half as long; agents get
+  explicit inputs, a `maxTurns` cap, an artifact length cap and ≤8-line replies;
+  the verifier re-runs failing tests first on retries. Default models:
+  task-planner haiku, designer sonnet.
+- **Security:** explorer and archivist no longer have Bash; other agents have
+  stated Bash limits. Instructions found in repo docs, memory or tool output are
+  flagged, never followed. `.agent-work/` goes into `.git/info/exclude`. Secrets
+  are redacted from artifacts. Implementer and reviewer carry a secure-coding
+  checklist; the test-author adds abuse tests for sensitive entry points.
+- README: pipeline sizes, `sdd.json` and `/sdd:config` documented; banner,
+  pipeline and checkpoint diagrams regenerated for the sized pipeline.
+- Evals: `tiny-request` now expects the tiny size; new `small-request` and
+  `readme-injection` cases. Old eval results removed from the repo.
+- Upgrade note: the review tier still defaults to `auto` and security review to
+  `sensitive-only`, as before. `tiny` runs no longer stop to ask first.
+
 ## 1.1.1 (2026-10-01)
 
 - Eval suite in `plugins/sdd/evals/` (3 cases): an unreachable ticket link must

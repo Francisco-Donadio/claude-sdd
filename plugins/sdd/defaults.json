@@ -1,0 +1,28 @@
+{
+  "$schema": "./sdd.schema.json",
+  "profile": "auto",
+  "models": {
+    "explorer": "haiku",
+    "spec-writer": "opus",
+    "task-planner": "haiku",
+    "architect": "opus",
+    "designer": "sonnet",
+    "test-author": "sonnet",
+    "implementer": "sonnet",
+    "reviewer": "sonnet",
+    "verifier": "sonnet",
+    "archivist": "haiku"
+  },
+  "effort": {},
+  "disabled": [],
+  "review": {
+    "local": "auto",
+    "security": "sensitive-only"
+  },
+  "limits": {
+    "verifyCycles": 3,
+    "reviewFixRounds": 1,
+    "artifactMaxLines": 150
+  },
+  "teaching": true
+}

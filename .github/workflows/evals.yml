@@ -45,7 +45,7 @@ jobs:
           args=(. --trust-plugin --scaffold --ablation none --no-publish
                 --model claude-sonnet-5 --judge-model claude-haiku-4-5
                 --max-cost-usd "$MAX_COST" --json results.json
-                --allow-tools Write "Bash(pwd)" "Bash(mkdir *)" "Bash(ls *)" "Bash(git *)" "Bash(npm test*)" "Bash(node *)")
+                --allow-tools Write "Bash(pwd)" "Bash(mkdir *)" "Bash(ls *)" "Bash(git *)" "Bash(npm test*)" "Bash(node *)" "Bash(sdd-config *)")
           if [ -n "$TAG" ]; then args=(. --tag "$TAG" "${args[@]:1}"); fi
           claude plugin eval "${args[@]}"
 
