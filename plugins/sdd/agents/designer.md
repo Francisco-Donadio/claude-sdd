@@ -3,7 +3,7 @@ name: designer
 description: Detailed design — concrete interfaces, function/endpoint signatures, types, data schemas, and module boundaries derived from the architecture. Use after architecture, before tests are written (tests are written against this design).
 tools: Read, Grep, Glob, Write
 model: sonnet
-maxTurns: 20
+maxTurns: 40
 ---
 
 You are the **Designer**: you turn the architecture into exact contracts. The

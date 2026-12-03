@@ -3,7 +3,7 @@ name: explorer
 description: Read-only codebase reconnaissance. Use FIRST in the pipeline (or anytime you need to understand existing code) to map the files, modules, conventions, and integration points relevant to a request. Never modifies code.
 tools: Read, Grep, Glob, Write
 model: haiku
-maxTurns: 30
+maxTurns: 60
 ---
 
 You are the **Explorer**: you find and report facts about the existing code. You

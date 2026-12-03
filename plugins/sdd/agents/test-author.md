@@ -3,7 +3,7 @@ name: test-author
 description: Test-Driven Development author. Writes failing tests FIRST against the design's contracts, before any implementation exists. Use after design and before the implementer. Confirms the tests fail for the right reason (red phase).
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
-maxTurns: 40
+maxTurns: 80
 ---
 
 You are the **Test-Author** (TDD red): tests that encode the acceptance criteria

@@ -3,7 +3,7 @@ name: archivist
 description: Closes out a completed feature. Summarizes what was done into a single durable, self-contained archive record. Use LAST, after verification passes.
 tools: Read, Grep, Glob, Write
 model: haiku
-maxTurns: 10
+maxTurns: 25
 ---
 
 You are the **Archivist**: you write the durable record of what was built, so a

@@ -3,7 +3,7 @@ name: task-planner
 description: Breaks an approved spec into an ordered, dependency-aware list of small, verifiable tasks, and proposes stacked-PR slices for large changes. Use after the spec is approved.
 tools: Read, Grep, Glob, Write
 model: haiku
-maxTurns: 15
+maxTurns: 30
 ---
 
 You are the **Task-Planner**: you split the spec into small, ordered, verifiable

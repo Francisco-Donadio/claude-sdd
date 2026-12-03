@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import {
-  AGENTS, EFFORTS, MODELS, PLUGIN_ROOT, PROFILES, REVIEW_LOCAL, REVIEW_SECURITY,
+  AGENTS, EFFORTS, LIMITS, MODELS, PLUGIN_ROOT, PROFILES, REVIEW_LOCAL, REVIEW_SECURITY,
   loadDefaults, main, parseValue, resolve, setPath, unsetPath, validate,
 } from './sdd-config.mjs';
 
@@ -46,6 +46,15 @@ test('schema enums match the validator constants', () => {
   assert.deepEqual(schema.properties.profile.enum, PROFILES);
   assert.deepEqual(schema.properties.review.properties.local.enum, REVIEW_LOCAL);
   assert.deepEqual(schema.properties.review.properties.security.enum, REVIEW_SECURITY);
+  for (const [key, [min, max]] of Object.entries(LIMITS)) {
+    const prop = schema.properties.limits.properties[key];
+    assert.deepEqual([prop.minimum, prop.maximum], [min, max], key);
+  }
+});
+
+test('validate checks the turnLimitRetries range', () => {
+  assert.deepEqual(validate({ limits: { turnLimitRetries: 0 } }).errors, []);
+  assert.equal(validate({ limits: { turnLimitRetries: 4 } }).errors.length, 1);
 });
 
 test('every agent file has a default model in defaults.json', () => {

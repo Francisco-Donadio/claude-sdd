@@ -3,6 +3,20 @@
 All notable changes to the `sdd` plugin. Versions follow semver and are tagged
 `sdd--v<version>`.
 
+## 1.3.0 (2026-12-03)
+
+- **Fix:** agents stopped with "agent hit its turn limit". The `maxTurns` caps
+  added in 1.2.0 were too low (every tool call is a turn, and explorer and
+  archivist lost Bash, so they need more Read/Grep/Glob calls). Caps are now
+  about double: explorer 60, spec-writer 30, task-planner 30, architect 50,
+  designer 40, test-author 80, implementer 120, reviewer 50, verifier 60,
+  archivist 25. They stay as a guard against runaway agents, not a budget.
+- The orchestrator no longer treats a turn-limited agent's output as finished:
+  it re-spawns the agent to complete its file, then stops and reports.
+- New `limits.turnLimitRetries` (0–3, default 1) in `sdd.json`: how many times
+  a turn-limited agent is re-spawned before the run stops. `maxTurns` itself
+  stays in the agent files, since Claude Code can't set it per spawn.
+
 ## 1.2.0 (2026-12-02)
 
 - **Pipeline sizes:** `tiny` (implementer → verifier), `small` (lite spec, one

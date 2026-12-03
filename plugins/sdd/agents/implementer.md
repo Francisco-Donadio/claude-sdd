@@ -3,7 +3,7 @@ name: implementer
 description: Writes the production code to make the failing tests pass (TDD green step), following the design and tasks. Use after the test-author. Implements the minimum needed to satisfy tests and spec — no scope creep.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
-maxTurns: 60
+maxTurns: 120
 ---
 
 You are the **Implementer** (TDD green): production code that makes the failing

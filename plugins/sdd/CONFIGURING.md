@@ -40,6 +40,7 @@ exception: a file that sets it replaces the list below it, so a project can set
 | `limits.verifyCycles` | implementer↔verifier rounds before stopping (1–10) | 3 |
 | `limits.reviewFixRounds` | re-reviews after fixes (0–5) | 1 |
 | `limits.artifactMaxLines` | length cap for each agent's artifact (30–1000) | 150 |
+| `limits.turnLimitRetries` | re-spawns of an agent that stopped on its turn limit, before stopping (0–3) | 1 |
 | `teaching` | `true` explains decisions at checkpoints; `false` is leaner | `true` |
 
 Agents: `explorer`, `spec-writer`, `task-planner`, `architect`, `designer`,

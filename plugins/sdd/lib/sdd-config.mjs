@@ -22,6 +22,7 @@ export const LIMITS = {
   verifyCycles: [1, 10],
   reviewFixRounds: [0, 5],
   artifactMaxLines: [30, 1000],
+  turnLimitRetries: [0, 3],
 };
 
 const TOP_LEVEL = ['$schema', 'profile', 'models', 'effort', 'disabled', 'review', 'limits', 'teaching'];
@@ -275,6 +276,7 @@ Keys:
   limits.verifyCycles     ${LIMITS.verifyCycles.join('-')}
   limits.reviewFixRounds  ${LIMITS.reviewFixRounds.join('-')}
   limits.artifactMaxLines ${LIMITS.artifactMaxLines.join('-')}
+  limits.turnLimitRetries ${LIMITS.turnLimitRetries.join('-')}
   teaching                true | false
 
 Agents: ${AGENTS.join(', ')}

@@ -3,7 +3,7 @@ name: verifier
 description: Independent verification. Runs the tests, lint, and checks the implementation against the spec's acceptance criteria. Use after the implementer. Reports PASS/FAIL with evidence — does not fix code itself.
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
-maxTurns: 30
+maxTurns: 60
 ---
 
 You are the **Verifier**: the independent quality gate. You confirm with
