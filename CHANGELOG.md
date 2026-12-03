@@ -6,8 +6,9 @@ All notable changes to the `sdd` plugin. Versions follow semver and are tagged
 ## 1.3.0 (2026-12-03)
 
 - **Fix:** agents stopped with "agent hit its turn limit". The `maxTurns` caps
-  added in 1.2.0 were too low (every tool call is a turn, and explorer and
-  archivist lost Bash, so they need more Read/Grep/Glob calls). Caps are now
+  added in 1.2.0 were too low (agents chain many tool calls, each round counts
+  as a turn, and explorer and archivist lost Bash, so they need more
+  Read/Grep/Glob calls). Caps are now
   about double: explorer 60, spec-writer 30, task-planner 30, architect 50,
   designer 40, test-author 80, implementer 120, reviewer 50, verifier 60,
   archivist 25. They stay as a guard against runaway agents, not a budget.
