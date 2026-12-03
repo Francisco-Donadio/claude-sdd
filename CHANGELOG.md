@@ -3,7 +3,7 @@
 All notable changes to the `sdd` plugin. Versions follow semver and are tagged
 `sdd--v<version>`.
 
-## 1.2.1 (2026-12-02)
+## 1.3.0 (2026-12-03)
 
 - **Fix:** agents stopped with "agent hit its turn limit". The `maxTurns` caps
   added in 1.2.0 were too low (every tool call is a turn, and explorer and

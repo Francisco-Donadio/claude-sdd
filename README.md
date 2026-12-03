@@ -291,7 +291,7 @@ fewer files: `tiny` keeps no artifacts at all.
 
 <br>
 
-- **Pin a version:** `/plugin marketplace add Francisco-Donadio/claude-sdd#sdd--v1.2.1`.
+- **Pin a version:** `/plugin marketplace add Francisco-Donadio/claude-sdd#sdd--v1.3.0`.
   You then only get changes when you choose to.
 - **Review before updating.** A plugin's skills and agents run with your
   permissions. Read the [release notes](https://github.com/Francisco-Donadio/claude-sdd/releases)
@@ -370,7 +370,7 @@ secret and never runs automatically.
 4. Open a PR. CI validates the plugin and fails a PR that changes
    `plugins/sdd/` without a version bump and a matching changelog entry.
 5. After merging, tag it (signed) and push the tag:
-   `git tag -s sdd--v1.2.1 -m "sdd v1.2.1" && git push --tags`.
+   `git tag -s sdd--v1.3.0 -m "sdd v1.3.0" && git push --tags`.
    CI checks the tag matches `plugin.json` and creates the GitHub Release from
    the changelog.
 
