@@ -12,7 +12,10 @@ All notable changes to the `sdd` plugin. Versions follow semver and are tagged
   designer 40, test-author 80, implementer 120, reviewer 50, verifier 60,
   archivist 25. They stay as a guard against runaway agents, not a budget.
 - The orchestrator no longer treats a turn-limited agent's output as finished:
-  it re-spawns the agent once to complete its file, then stops and reports.
+  it re-spawns the agent to complete its file, then stops and reports.
+- New `limits.turnLimitRetries` (0–3, default 1) in `sdd.json`: how many times
+  a turn-limited agent is re-spawned before the run stops. `maxTurns` itself
+  stays in the agent files, since Claude Code can't set it per spawn.
 
 ## 1.2.0 (2026-12-02)
 

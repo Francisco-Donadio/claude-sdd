@@ -46,7 +46,7 @@ User input (optional): $ARGUMENTS
    - **Pipeline size:** `auto (recommended)`, `tiny`, `small`, `standard`,
      `full`.
    - **Limits:** ask which, then take the number (verifyCycles 1–10,
-     reviewFixRounds 0–5, artifactMaxLines 30–1000).
+     reviewFixRounds 0–5, artifactMaxLines 30–1000, turnLimitRetries 0–3).
    - **Teaching:** on (explains decisions, more output) / off (leaner).
 5. Apply each answer with `sdd-config set <key> <value> --scope <scope>`
    (`disabled` takes a comma list; an empty selection is `sdd-config set

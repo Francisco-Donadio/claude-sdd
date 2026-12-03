@@ -22,7 +22,8 @@
   "limits": {
     "verifyCycles": 3,
     "reviewFixRounds": 1,
-    "artifactMaxLines": 150
+    "artifactMaxLines": 150,
+    "turnLimitRetries": 1
   },
   "teaching": true
 }
